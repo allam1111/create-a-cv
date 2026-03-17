@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV.AI - منشئ السيرة الذاتية الذكي</title>
+    <meta name="description" content="أنشئ سيرتك الذاتية الاحترافية بالذكاء الاصطناعي في دقائق">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-canvas">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- App Container -->
+    <div class="app-wrapper">
+
+        <!-- ========== HEADER ========== -->
+        <header class="app-header" id="app-header">
+            <div class="header-inner">
+                <div class="logo-group">
+                    <div class="logo-icon-wrap">
+                        <i data-lucide="sparkles"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-brand">CV<em>.AI</em></span>
+                        <span class="logo-tagline">منشئ السيرة الذاتية الذكي</span>
+                    </div>
+                </div>
+                <div class="header-badges">
+                    <span class="badge badge-ai"><i data-lucide="zap"></i> Gemini AI</span>
+                    <span class="badge badge-free">مجاني ١٠٠٪</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ========== MAIN LAYOUT ========== -->
+        <main class="main-grid">
+
+            <!-- ===== LEFT: FORM PANEL ===== -->
+            <section class="form-panel" id="form-panel">
+
+                <!-- Stepper -->
+                <div class="stepper" id="stepper">
+                    <div class="step-item active" data-step="1">
+                        <div class="step-bubble">
+                            <i data-lucide="user"></i>
+                        </div>
+                        <span>شخصي</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-item" data-step="2">
+                        <div class="step-bubble">
+                            <i data-lucide="graduation-cap"></i>
+                        </div>
+                        <span>التعليم</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-item" data-step="3">
+                        <div class="step-bubble">
+                            <i data-lucide="briefcase"></i>
+                        </div>
+                        <span>الخبرة</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-item" data-step="4">
+                        <div class="step-bubble">
+                            <i data-lucide="stars"></i>
+                        </div>
+                        <span>المهارات & AI</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill" style="width: 25%"></div>
+                </div>
+
+                <form id="cv-form" autocomplete="off">
+
+                    <!-- ---- Step 1: Personal Info ---- -->
+                    <div class="form-step active" id="step-1">
+                        <div class="step-header">
+                            <div class="step-icon-wrap"><i data-lucide="user-check"></i></div>
+                            <div>
+                                <h2>المعلومات الشخصية</h2>
+                                <p class="step-desc">أدخل بياناتك الأساسية لتبدأ بناء سيرتك الذاتية</p>
+                            </div>
+                        </div>
+
+                        <!-- Photo Upload -->
+                        <div class="photo-upload-area" id="photo-upload-area">
+                            <div class="photo-preview" id="photo-preview">
+                                <i data-lucide="camera" class="camera-icon"></i>
+                                <span>رفع صورة</span>
+                            </div>
+                            <input type="file" id="photo-input" accept="image/*" hidden>
+                            <div class="photo-hints">
+                                <p>صورة احترافية تزيد من فرص قبولك</p>
+                                <button type="button" class="btn-text" id="btn-upload-photo"><i data-lucide="upload-cloud"></i> اختر صورة</button>
+                            </div>
+                        </div>
+
+                        <div class="fields-grid">
+                            <div class="field-group full">
+                                <label for="fullName"><i data-lucide="user" class="field-icon"></i> الاسم الكامل</label>
+                                <input type="text" id="fullName" placeholder="محمد أحمد" required>
+                            </div>
+                            <div class="field-group full">
+                                <label for="jobTitle"><i data-lucide="briefcase" class="field-icon"></i> المسمى الوظيفي</label>
+                                <input type="text" id="jobTitle" placeholder="مهندس برمجيات" required>
+                            </div>
+                            <div class="field-group">
+                                <label for="email"><i data-lucide="mail" class="field-icon"></i> البريد الإلكتروني</label>
+                                <input type="email" id="email" placeholder="email@example.com" required>
+                            </div>
+                            <div class="field-group">
+                                <label for="phone"><i data-lucide="phone" class="field-icon"></i> رقم الهاتف</label>
+                                <input type="tel" id="phone" placeholder="+20 100 000 0000" required>
+                            </div>
+                            <div class="field-group">
+                                <label for="location"><i data-lucide="map-pin" class="field-icon"></i> الموقع</label>
+                                <input type="text" id="location" placeholder="القاهرة، مصر">
+                            </div>
+                            <div class="field-group">
+                                <label for="linkedin"><i data-lucide="linkedin" class="field-icon"></i> LinkedIn</label>
+                                <input type="text" id="linkedin" placeholder="linkedin.com/in/username">
+                            </div>
+                            <div class="field-group full">
+                                <label for="summary">
+                                    <i data-lucide="file-text" class="field-icon"></i> نبذة تعريفية
+                                    <button type="button" class="ai-mini-btn" id="btn-gen-summary">
+                                        <i data-lucide="sparkles"></i> توليد بالـ AI
+                                    </button>
+                                </label>
+                                <textarea id="summary" rows="4" placeholder="اكتب نبذة مختصرة عن نفسك وخبراتك ومهاراتك الأساسية..."></textarea>
+                                <div class="typing-indicator" id="summary-typing" style="display:none">
+                                    <span></span><span></span><span></span> Gemini AI يكتب...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ---- Step 2: Education ---- -->
+                    <div class="form-step" id="step-2" style="display:none">
+                        <div class="step-header">
+                            <div class="step-icon-wrap"><i data-lucide="graduation-cap"></i></div>
+                            <div>
+                                <h2>التعليم</h2>
+                                <p class="step-desc">أضف شهاداتك ودراستك الأكاديمية</p>
+                            </div>
+                        </div>
+                        <div id="education-container">
+                            <div class="entry-card education-entry">
+                                <div class="entry-card-header">
+                                    <i data-lucide="book-open"></i> مؤسسة تعليمية
+                                    <button type="button" class="btn-remove-entry" title="حذف"><i data-lucide="x"></i></button>
+                                </div>
+                                <div class="fields-grid">
+                                    <div class="field-group">
+                                        <label>الدرجة العلمية</label>
+                                        <input type="text" class="edu-degree" placeholder="بكالوريوس هندسة الحاسبات" required>
+                                    </div>
+                                    <div class="field-group">
+                                        <label>الجامعة / المؤسسة</label>
+                                        <input type="text" class="edu-school" placeholder="جامعة القاهرة" required>
+                                    </div>
+                                    <div class="field-group">
+                                        <label>سنة التخرج</label>
+                                        <input type="text" class="edu-year" placeholder="2023" required>
+                                    </div>
+                                    <div class="field-group">
+                                        <label>التقدير (اختياري)</label>
+                                        <input type="text" class="edu-grade" placeholder="امتياز / 3.8 GPA">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-add-entry" id="btn-add-edu">
+                            <i data-lucide="plus-circle"></i> إضافة مؤسسة أخرى
+                        </button>
+                    </div>
+
+                    <!-- ---- Step 3: Experience ---- -->
+                    <div class="form-step" id="step-3" style="display:none">
+                        <div class="step-header">
+                            <div class="step-icon-wrap"><i data-lucide="briefcase"></i></div>
+                            <div>
+                                <h2>الخبرات المهنية</h2>
+                                <p class="step-desc">أضف تجاربك وخبراتك في العمل</p>
+                            </div>
+                        </div>
+                        <div id="experience-container">
+                            <div class="entry-card experience-entry">
+                                <div class="entry-card-header">
+                                    <i data-lucide="building-2"></i> جهة عمل
+                                    <button type="button" class="btn-remove-entry" title="حذف"><i data-lucide="x"></i></button>
+                                </div>
+                                <div class="fields-grid">
+                                    <div class="field-group">
+                                        <label>المسمى الوظيفي</label>
+                                        <input type="text" class="exp-title" placeholder="مطور ويب" required>
+                                    </div>
+                                    <div class="field-group">
+                                        <label>الشركة</label>
+                                        <input type="text" class="exp-company" placeholder="شركة التقنية" required>
+                                    </div>
+                                    <div class="field-group">
+                                        <label>الفترة</label>
+                                        <input type="text" class="exp-date" placeholder="2021 - الحالي" required>
+                                    </div>
+                                    <div class="field-group">
+                                        <label>الموقع</label>
+                                        <input type="text" class="exp-location" placeholder="القاهرة">
+                                    </div>
+                                    <div class="field-group full">
+                                        <label>وصف المهام والإنجازات</label>
+                                        <textarea class="exp-desc" rows="3" placeholder="صف مهامك وإنجازاتك بالأرقام إن أمكن..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-add-entry" id="btn-add-exp">
+                            <i data-lucide="plus-circle"></i> إضافة خبرة أخرى
+                        </button>
+                    </div>
+
+                    <!-- ---- Step 4: Skills & AI ---- -->
+                    <div class="form-step" id="step-4" style="display:none">
+                        <div class="step-header">
+                            <div class="step-icon-wrap gradient"><i data-lucide="sparkles"></i></div>
+                            <div>
+                                <h2>المهارات والذكاء الاصطناعي</h2>
+                                <p class="step-desc">أضف مهاراتك واستخدم AI لتحسين سيرتك</p>
+                            </div>
+                        </div>
+
+                        <div class="fields-grid">
+                            <div class="field-group full">
+                                <label for="skills"><i data-lucide="code-2" class="field-icon"></i> المهارات التقنية (افصل بفاصلة)</label>
+                                <input type="text" id="skills" placeholder="HTML, CSS, JavaScript, React, Node.js">
+                            </div>
+                            <div class="field-group full">
+                                <label for="languages"><i data-lucide="globe" class="field-icon"></i> اللغات</label>
+                                <input type="text" id="languages" placeholder="العربية (أصلية), الإنجليزية (متقدمة)">
+                            </div>
+                            <div class="field-group full">
+                                <label for="certifications"><i data-lucide="award" class="field-icon"></i> الشهادات والدورات</label>
+                                <input type="text" id="certifications" placeholder="AWS Cloud Practitioner, Google Analytics">
+                            </div>
+                        </div>
+
+                        <!-- AI Analysis Box -->
+                        <div class="ai-power-box">
+                            <div class="ai-power-header">
+                                <div class="ai-glow-icon">
+                                    <i data-lucide="bot"></i>
+                                </div>
+                                <div>
+                                    <h3>تحليل ATS بالذكاء الاصطناعي</h3>
+                                    <p>Gemini AI سيحلل سيرتك ويعطيك توصيات حقيقية</p>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn-ai-analyze" id="btn-ai-analyze">
+                                <span class="btn-ai-idle">
+                                    <i data-lucide="zap"></i> تحليل السيرة الذاتية الآن
+                                </span>
+                                <span class="btn-ai-loading" style="display:none">
+                                    <span class="loader-dots"><span></span><span></span><span></span></span>
+                                    Gemini AI يعمل...
+                                </span>
+                            </button>
+
+                            <!-- AI Results -->
+                            <div id="ai-results" class="ai-results-panel" style="display:none">
+                                <div class="ai-score-ring" id="ai-score-ring">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle class="ring-bg" cx="50" cy="50" r="40"/>
+                                        <circle class="ring-fill" cx="50" cy="50" r="40" id="ring-fill-el"/>
+                                    </svg>
+                                    <div class="score-text">
+                                        <span id="ai-score-num">0</span>
+                                        <small>/100</small>
+                                    </div>
+                                </div>
+                                <div class="ai-feedback-content">
+                                    <h4>تقييم الذكاء الاصطناعي</h4>
+                                    <p id="ai-feedback-text"></p>
+                                    <div class="ai-keywords-section">
+                                        <h5>كلمات مفتاحية مقترحة:</h5>
+                                        <div class="ai-keywords" id="ai-keywords-list"></div>
+                                        <button type="button" class="btn-apply-kw" id="btn-apply-keywords">
+                                            <i data-lucide="plus-circle"></i> أضف للمهارات
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Template Selector -->
+                        <div class="template-selector">
+                            <h3><i data-lucide="layout-template"></i> اختر قالب السيرة الذاتية</h3>
+                            <div class="templates-row">
+                                <div class="template-card active" data-template="classic" title="كلاسيك">
+                                    <div class="tpl-preview tpl-classic">
+                                        <div class="tpl-header"></div>
+                                        <div class="tpl-body">
+                                            <div class="tpl-line long"></div>
+                                            <div class="tpl-line short"></div>
+                                            <div class="tpl-sidebar">
+                                                <div class="tpl-dot"></div>
+                                                <div class="tpl-dot"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span>كلاسيك</span>
+                                </div>
+                                <div class="template-card" data-template="modern" title="مودرن">
+                                    <div class="tpl-preview tpl-modern">
+                                        <div class="tpl-left-bar"></div>
+                                        <div class="tpl-main">
+                                            <div class="tpl-line long"></div>
+                                            <div class="tpl-line short"></div>
+                                            <div class="tpl-line medium"></div>
+                                        </div>
+                                    </div>
+                                    <span>مودرن</span>
+                                </div>
+                                <div class="template-card" data-template="minimal" title="مينيمال">
+                                    <div class="tpl-preview tpl-minimal">
+                                        <div class="tpl-line title-line"></div>
+                                        <div class="tpl-divider"></div>
+                                        <div class="tpl-line long"></div>
+                                        <div class="tpl-line short"></div>
+                                        <div class="tpl-line medium"></div>
+                                    </div>
+                                    <span>مينيمال</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="form-nav">
+                        <button type="button" class="btn btn-ghost" id="btn-prev" disabled>
+                            <i data-lucide="arrow-right"></i> السابق
+                        </button>
+                        <button type="button" class="btn btn-primary" id="btn-next">
+                            التالي <i data-lucide="arrow-left"></i>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ===== RIGHT: PREVIEW PANEL ===== -->
+            <section class="preview-panel" id="preview-panel">
+                <div class="preview-top-bar">
+                    <h2><i data-lucide="eye"></i> المعاينة المباشرة</h2>
+                    <div class="preview-controls">
+                        <div class="lang-toggle">
+                            <button class="lang-btn active" id="btn-lang-ar">AR</button>
+                            <button class="lang-btn" id="btn-lang-en">EN</button>
+                        </div>
+                        <button class="ctrl-btn" id="btn-download" title="تحميل PDF">
+                            <i data-lucide="download"></i>
+                            <span>PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="cv-viewport">
+                    <div class="cv-paper" id="cv-preview" dir="rtl">
+
+                        <!-- CV Template: Classic (default) -->
+                        <div class="cv-template cv-classic active" id="tpl-classic">
+
+                            <!-- CV Header -->
+                            <div class="cv-header-section">
+                                <div class="cv-photo-wrap" id="cv-photo-wrap" style="display:none">
+                                    <img id="cv-photo-img" src="" alt="Profile Photo">
+                                </div>
+                                <div class="cv-header-info">
+                                    <h1 class="cv-name" id="preview-name">اسم المرشح</h1>
+                                    <h3 class="cv-title" id="preview-job">المسمى الوظيفي</h3>
+                                    <div class="cv-contacts" id="cv-contacts">
+                                        <span class="cv-contact-item" id="preview-email"><i data-lucide="mail"></i> email@example.com</span>
+                                        <span class="cv-contact-item" id="preview-phone"><i data-lucide="phone"></i> +20 100 000 0000</span>
+                                        <span class="cv-contact-item" id="preview-location" style="display:none"><i data-lucide="map-pin"></i> <span class="loc-text"></span></span>
+                                        <span class="cv-contact-item" id="preview-linkedin" style="display:none"><i data-lucide="linkedin"></i> <span class="link-text"></span></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CV Two-Column Body -->
+                            <div class="cv-body-grid">
+                                <!-- Main Column -->
+                                <div class="cv-main-col">
+                                    <div class="cv-section" id="section-summary">
+                                        <h4 class="cv-section-title" id="title-summary">نبذة تعريفية</h4>
+                                        <p class="cv-summary-text" id="preview-summary">أهلاً بك! أدخل بياناتك في النموذج وستظهر سيرتك الذاتية هنا فوراً.</p>
+                                    </div>
+                                    <div class="cv-section" id="section-experience">
+                                        <h4 class="cv-section-title" id="title-experience">الخبرات المهنية</h4>
+                                        <div id="preview-experience" class="cv-entries"></div>
+                                    </div>
+                                    <div class="cv-section" id="section-certifications" style="display:none">
+                                        <h4 class="cv-section-title" id="title-certifications">الشهادات والدورات</h4>
+                                        <div id="preview-certifications" class="cv-entries"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Sidebar Column -->
+                                <div class="cv-sidebar-col">
+                                    <div class="cv-section" id="section-skills">
+                                        <h4 class="cv-section-title" id="title-skills">المهارات</h4>
+                                        <div class="cv-skills-wrap" id="preview-skills"></div>
+                                    </div>
+                                    <div class="cv-section" id="section-education">
+                                        <h4 class="cv-section-title" id="title-education">التعليم</h4>
+                                        <div id="preview-education" class="cv-entries"></div>
+                                    </div>
+                                    <div class="cv-section" id="section-languages" style="display:none">
+                                        <h4 class="cv-section-title" id="title-languages">اللغات</h4>
+                                        <div id="preview-languages" class="cv-langs-list"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
